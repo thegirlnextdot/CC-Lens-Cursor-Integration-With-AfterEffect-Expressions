@@ -1,0 +1,16 @@
+// CC Lens size cursor interactive
+
+Create Null (name : Cursor)
+Add CC lens to target layer
+Add this expression to CC lens -> size
+
+// Change "Cursor" to your cursor layer's exact name
+  var cursorLayer = thisComp.layer("Cursor");
+  var cursorX = cursorLayer.transform.position[0];
+
+  // Define your size range
+  var minSize = 50;    // size when cursor is far left
+  var maxSize = 200;   // size when cursor is far right
+
+  // Map cursor X across the comp width to your size range
+  linear(cursorX, 0, thisComp.width, minSize, maxSize);
