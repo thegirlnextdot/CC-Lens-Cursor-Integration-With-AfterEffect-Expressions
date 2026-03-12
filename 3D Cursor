@@ -1,0 +1,19 @@
+// Y Rotation
+
+  var cursor = thisComp.layer("Cursor").transform.position;
+  var layerPos = thisLayer.toComp([0, 0, 0]);
+  var dx = cursor[0] - layerPos[0];
+  var focalDist = 500;
+  var angle = radiansToDegrees(Math.atan2(dx, focalDist));
+  var maxAngle = 50;
+  -Math.max(-maxAngle, Math.min(maxAngle, angle))
+
+// X Rotation
+
+  var cursor = thisComp.layer("Cursor").transform.position;
+  var layerPos = thisLayer.toComp([0, 0, 0]);
+  var dy = cursor[1] - layerPos[1];
+  var focalDist = 500;
+  var angle = radiansToDegrees(Math.atan2(dy, focalDist));
+  var maxAngle = 50;
+  Math.max(-maxAngle, Math.min(maxAngle, angle))
